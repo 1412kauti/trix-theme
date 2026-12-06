@@ -33,6 +33,13 @@ function bundle() {
       "!dist/**",
       "!*.zip",
       "!.git/**",
+      "!.github/**",
+      "!.vscode/**",
+      "!.idea/**",
+      "!.gitignore",
+      "!.gitattributes",
+      "!.editorconfig",
+      "!AGENTS.md",
       "!gulpfile.js",
       "!yarn.lock",
       "!package-lock.json"
