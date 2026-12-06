@@ -1,22 +1,23 @@
 {{!< default}}
 
+{{#post}}
 <div class="article-wrap">
     <div class="breadcrumb">
         <a href="{{@site.url}}">&larr; Workshop</a>
         {{#foreach tags}}
-        <span style="color:var(--surface-4)"> / </span>
+        <span class="bc-sep"> / </span>
         <a href="{{url}}">{{name}}</a>
         {{/foreach}}
-        <span style="color:var(--surface-4)"> / </span>
+        <span class="bc-sep"> / </span>
         Post
     </div>
 
     <div class="hero-img">
         {{#if feature_image}}
-        <img src="{{img_url feature_image size="xl"}}" alt="{{title}}" loading="lazy" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+        <img src="{{img_url feature_image size="xl"}}" alt="{{title}}" loading="lazy" class="hero-img-el">
         {{else}}
-        <svg width="200" height="100" viewBox="0 0 200 100"><circle cx="100" cy="50" r="40" stroke="var(--steel)" stroke-width="1" fill="none" stroke-dasharray="4 4"/><path d="M60 50 L140 50 M100 10 L100 90" stroke="var(--steel)" stroke-width="0.5" stroke-dasharray="2 2"/></svg>
-        <span style="position:relative;z-index:1;opacity:0.7">[{{title}}]</span>
+        <svg width="200" height="100" viewBox="0 0 200 100" aria-hidden="true"><circle cx="100" cy="50" r="40" stroke="var(--steel)" stroke-width="1" fill="none" stroke-dasharray="4 4"/><path d="M60 50 L140 50 M100 10 L100 90" stroke="var(--steel)" stroke-width="0.5" stroke-dasharray="2 2"/></svg>
+        <span class="hero-ph">[{{title}}]</span>
         {{/if}}
     </div>
 
@@ -27,7 +28,7 @@
         <div class="byline">
             <div class="avatar-sm">
                 {{#if primary_author.profile_image}}
-                <img src="{{img_url primary_author.profile_image size="xs"}}" alt="{{primary_author.name}}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+                <img src="{{img_url primary_author.profile_image size="xs"}}" alt="{{primary_author.name}}" loading="lazy">
                 {{else}}{{primary_author.name}}{{/if}}
             </div>
             <span>{{primary_author.name}} / {{date format="MMM D, YYYY"}} / {{reading_time minute="1"}}</span>
@@ -54,3 +55,4 @@
         </div>
     </div>
 </div>
+{{/post}}

@@ -3,7 +3,7 @@
         {{#if @site.logo}}
         <img src="{{@site.logo}}" alt="{{@site.title}}" class="logo-img">
         {{else}}
-        <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="logo-mark" width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="50" cy="50" r="45" stroke="#000000" stroke-width="1.5" stroke-dasharray="2 4" opacity="0.4"/>
             <circle cx="50" cy="50" r="40" fill="#ff8800" stroke="#000000" stroke-width="2.5"/>
             <line x1="5" y1="50" x2="95" y2="50" stroke="#000000" stroke-width="1" stroke-dasharray="1 3" opacity="0.3"/>
@@ -18,39 +18,43 @@
         {{/if}}
         <span class="logo-text">{{@site.title}}</span>
     </a>
-    <span class="sep">|</span>
-    <div class="nav-links">
+    <span class="sep" aria-hidden="true">|</span>
+    <nav class="nav-links" aria-label="Main navigation">
         {{#foreach @site.navigation}}
-        {{#match this.label "!=" "Home"}}
-        {{#match this.label "!=" "home"}}
-        {{#match this.label "!=" "HOME"}}
+        {{#unless @first}}
         <a href="{{this.url}}" {{#if current}}class="active"{{/if}}>
-            <span class="tape-nav-main"></span>
-            <span class="tape-nav-cross"></span>
-            <span class="tape-nav-edge"></span>
+            <span class="tape-nav-main" aria-hidden="true"></span>
+            <span class="tape-nav-cross" aria-hidden="true"></span>
+            <span class="tape-nav-edge" aria-hidden="true"></span>
             {{label}}
         </a>
-        {{/match}}
-        {{/match}}
-        {{/match}}
+        {{/unless}}
         {{/foreach}}
-        <div class="tag-drop" id="tag-drop" onclick="toggleTagMenu(event)">
-            <span>Tags</span>
-            <span class="arrow">▾</span>
-            <div class="tag-menu">
-                {{#get "tags" limit="all"}}
+        <div class="tag-drop" id="tag-drop">
+            <button type="button" class="tag-drop-btn" id="tag-drop-btn" aria-haspopup="true" aria-expanded="false" aria-controls="tag-menu">
+                <span>Tags</span>
+                <span class="arrow" aria-hidden="true">▾</span>
+            </button>
+            <div class="tag-menu" id="tag-menu" role="menu">
+                {{#get "tags" limit="100"}}
                     {{#foreach tags}}
-                    <a href="{{url}}">{{name}}</a>
+                    <a href="{{url}}" role="menuitem">{{name}}</a>
                     {{/foreach}}
                 {{/get}}
             </div>
         </div>
-        <button class="search-btn" onclick="openSearch()" aria-label="Search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        <button type="button" class="search-btn" data-ghost-search aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
         </button>
-    </div>
+    </nav>
     <div class="actions">
-        <a href="#" class="btn-amber">Donate</a>
-        <a href="{{@site.url}}/#/portal/" class="btn-red">Subscribe</a>
+        {{#if @custom.donate_url}}
+        <a href="{{@custom.donate_url}}" class="btn-amber" target="_blank" rel="noopener">{{@custom.donate_label}}</a>
+        {{/if}}
+        {{#if @site.members_enabled}}
+        {{#unless @member}}
+        <a href="{{@site.url}}/#/portal/signup" class="btn-red">Subscribe</a>
+        {{/unless}}
+        {{/if}}
     </div>
 </header>

@@ -1,13 +1,13 @@
 <div class="tape-hero">
-    <span class="corner-tape tl"></span>
-    <span class="corner-tape tr"></span>
-    <span class="corner-tape bl"></span>
-    <span class="corner-tape br"></span>
+    <span class="corner-tape tl" aria-hidden="true"></span>
+    <span class="corner-tape tr" aria-hidden="true"></span>
+    <span class="corner-tape bl" aria-hidden="true"></span>
+    <span class="corner-tape br" aria-hidden="true"></span>
     <span class="sketch-label">v 2.4 prototype</span>
-    <span class="measure-line"></span>
+    <span class="measure-line" aria-hidden="true"></span>
     <div>
-        <h1>PROTOTYPING<br>WITH<br>QUESTIONABLE CONFIDENCE</h1>
-        <div class="sub">{{#get "tags" limit="6"}}{{#foreach tags}}{{#if @first}}{{name}}{{else}} / {{name}}{{/if}}{{/foreach}}{{/get}}</div>
+        <h1>{{@custom.hero_headline}}</h1>
+        <div class="sub">{{#if @custom.hero_subhead}}{{@custom.hero_subhead}}{{else}}{{#get "tags" limit="6"}}{{#foreach tags}}{{#if @first}}{{name}}{{else}} / {{name}}{{/if}}{{/foreach}}{{/get}}{{/if}}</div>
     </div>
     <span class="workbench-badge">[ REV 4 ]</span>
 </div>

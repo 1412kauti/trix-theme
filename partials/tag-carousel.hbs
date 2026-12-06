@@ -1,11 +1,11 @@
-{{#get "tags" limit="all" include="count.posts"}}
-<div class="tag-carousel" id="tag-carousel">
-    <span class="corner-tape tl"></span>
-    <span class="corner-tape tr"></span>
-    <span class="corner-tape bl"></span>
-    <span class="corner-tape br"></span>
+{{#get "tags" limit="100" include="count.posts"}}
+<div class="tag-carousel" id="tag-carousel" data-autoplay="{{@custom.carousel_autoplay_ms}}">
+    <span class="corner-tape tl" aria-hidden="true"></span>
+    <span class="corner-tape tr" aria-hidden="true"></span>
+    <span class="corner-tape bl" aria-hidden="true"></span>
+    <span class="corner-tape br" aria-hidden="true"></span>
     <span class="sketch-label">~ tag index</span>
-    <span class="measure-line"></span>
+    <span class="measure-line" aria-hidden="true"></span>
     <div class="carousel-viewport">
         <div class="carousel-track">
             {{#foreach tags}}
@@ -24,8 +24,8 @@
             {{/foreach}}
         </div>
     </div>
-    <button class="carousel-btn carousel-prev" aria-label="Previous">&larr;</button>
-    <button class="carousel-btn carousel-next" aria-label="Next">&rarr;</button>
+    <button type="button" class="carousel-btn carousel-prev" aria-label="Previous tags">&larr;</button>
+    <button type="button" class="carousel-btn carousel-next" aria-label="Next tags">&rarr;</button>
     <div class="carousel-dots" id="carousel-dots"></div>
     <span class="workbench-badge">[ SLIDE / CLICK ]</span>
 </div>

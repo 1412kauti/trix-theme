@@ -1,14 +1,41 @@
 {
-  "name": "kautis-trix",
-  "version": "1.1.13",
-  "description": "Workshop garage maximalist theme — crooked, taped, blueprinted, unpolished on purpose.",
+  "name": "trix-theme",
+  "version": "1.2.0",
+  "description": "Workshop garage maximalist Ghost theme — crooked, taped, blueprinted, unpolished on purpose.",
   "author": {
     "name": "Kauti",
     "email": "1412kauti@users.noreply.github.com"
   },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/1412kauti/trix-theme.git"
+  },
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "keywords": [
+    "ghost",
+    "ghost-theme",
+    "workshop",
+    "maximalist"
+  ],
+  "scripts": {
+    "dev": "gulp dev",
+    "build": "gulp build",
+    "zip": "gulp zip",
+    "test": "gscan ."
+  },
+  "devDependencies": {
+    "gscan": "^4.0.0",
+    "gulp": "^4.0.2",
+    "gulp-cssnano": "^2.1.3",
+    "gulp-terser": "^2.1.0",
+    "gulp-zip": "^5.1.0"
+  },
   "config": {
     "posts_per_page": 6,
+    "card_assets": true,
     "image_sizes": {
       "xxs": { "width": 30 },
       "xs": { "width": 100 },
@@ -16,6 +43,28 @@
       "m": { "width": 600 },
       "l": { "width": 1200 },
       "xl": { "width": 2000 }
+    },
+    "custom": {
+      "hero_headline": { "type": "text", "default": "PROTOTYPING WITH QUESTIONABLE CONFIDENCE", "group": "homepage", "description": "Big headline in the blueprint hero on the homepage" },
+      "hero_subhead": { "type": "text", "default": "", "group": "homepage", "description": "Optional line under the hero headline (defaults to your tag list)" },
+      "section_featured_title": { "type": "text", "default": "Featured builds", "group": "homepage", "description": "Heading above the post grid" },
+      "show_tag_carousel": { "type": "boolean", "default": true, "group": "homepage", "description": "Show the tag carousel on the homepage" },
+      "show_about_strip": { "type": "boolean", "default": true, "group": "homepage", "description": "Show the about strip on the homepage" },
+      "about_initials": { "type": "text", "default": "KT", "group": "homepage", "description": "Initials shown in the about strip circle" },
+      "about_heading": { "type": "text", "default": "The Person Behind the Trix", "group": "homepage", "description": "Heading in the about strip" },
+      "about_text": { "type": "text", "default": "", "group": "homepage", "description": "About strip copy (defaults to your site description)" },
+      "donate_url": { "type": "text", "default": "", "description": "Link for the Donate button in the header (button hidden when empty)" },
+      "donate_label": { "type": "text", "default": "Donate", "description": "Label for the Donate button" },
+      "footer_blurb": { "type": "text", "default": "A workshop notebook for things built, broken, and rebuilt. Robotics, software, CAD, AI, and the occasional 3D-printed disaster.", "description": "Short paragraph in the first footer column" },
+      "footer_stamp": { "type": "text", "default": "Made in a workshop / Sparks & mistakes / Rewired with coffee and duct tape", "description": "Small stamp line at the bottom of the footer" },
+      "newsletter_heading": { "type": "text", "default": "GET THE BLUEPRINTS", "description": "Heading in the newsletter signup box" },
+      "newsletter_text": { "type": "text", "default": "New posts, prints, and builds delivered straight to your inbox. No spam, just real workshop logs.", "description": "Copy in the newsletter signup box" },
+      "archive_title": { "type": "text", "default": "The workshop logs", "description": "Heading on the archive/tag page" },
+      "error_text": { "type": "text", "default": "The thing you are looking for got lost in the mess. It happens. Try the workshop door.", "description": "Message on the 404 page" },
+      "accent_color": { "type": "color", "default": "#0088ee", "description": "Primary accent colour (links, buttons, active states)" },
+      "secondary_color": { "type": "color", "default": "#ff8800", "description": "Secondary accent colour (badges, stickers, highlights)" },
+      "show_cursor": { "type": "boolean", "default": true, "description": "Use the custom workshop cursor" },
+      "carousel_autoplay_ms": { "type": "text", "default": "5000", "description": "Tag carousel autoplay interval in milliseconds" }
     }
   }
 }

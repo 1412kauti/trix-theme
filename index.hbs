@@ -9,10 +9,12 @@
 
 {{> manga-panel}}
 
+{{#if @custom.show_tag_carousel}}
 {{> tag-carousel}}
+{{/if}}
 
 <div class="section-title-wrap">
-    <span class="section-title">Featured builds</span>
+    <span class="section-title">{{@custom.section_featured_title}}</span>
     <span class="marker-underline thick"></span>
 </div>
 
@@ -22,19 +24,18 @@
     {{/foreach}}
 </div>
 
-<div class="workshop-divider"></div>
+{{pagination}}
 
-<a href="{{@site.url}}/about/" class="about-strip" style="text-decoration:none;color:inherit">
-    <div class="tape-piece top-center" style="--tape-angle:-0.5deg"></div>
-    <div class="initials-circle">
-        KT
-        <span class="sticker">hey!</span>
-    </div>
-    <div class="about-text">
-        <h3>{{@site.title}} — The Person Behind the Trix</h3>
-        <p>{{@site.description}}</p>
-        <span class="annotation">yes, that's me. I'm a bit extra.</span>
-    </div>
-</a>
+<div class="workshop-divider" aria-hidden="true"></div>
+
+{{#if @custom.show_about_strip}}
+{{#get "pages" filter="slug:about" limit="1"}}
+    {{#foreach pages}}
+    <a href="{{url}}" class="about-strip">{{> about-strip}}</a>
+    {{/foreach}}
+{{else}}
+    <a href="{{@site.url}}" class="about-strip">{{> about-strip}}</a>
+{{/get}}
+{{/if}}
 
 {{> newsletter}}

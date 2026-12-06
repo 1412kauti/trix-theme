@@ -1,142 +1,69 @@
-# 🛠️ Kauti's Trix
+# Kauti's Trix
 
-> A Ghost theme that looks like my workbench after a weekend of bad decisions.
+> A Ghost theme that looks like a workbench after a weekend of bad decisions.
 
-**Workshop garage maximalist** — crooked, taped, blueprinted, unapologetic. If you want clean and minimal, you're in the wrong workshop.
+**Workshop garage maximalist** — crooked, taped, blueprinted, unapologetic.
 
----
+## Requirements
 
-## What's this?
+- Ghost 5.0 or newer (developed against Ghost 6.x)
+- Node 18+ (only if building from source)
 
-A Ghost 6.0 blog theme for people who build things and don't care if it's pretty as long as it works (and sometimes even when it doesn't).
+## Install
 
-Built for my own blog — robotics, software, CAD, 3D printing, AI/ML, and the occasional build that caught fire. Everything is slightly tilted, held together with duct tape, and covered in marker annotations.
+1. Get trix-theme-<version>.zip from the Releases page (or dist/).
+2. Ghost Admin -> Settings -> Design -> Change theme -> Upload theme.
+3. Activate.
 
----
+## Build from source
 
-## Screenshots
-
-| Home | Article |
-|------|---------|
-| ![Home](screenshots/themesc1.png) | ![Article](screenshots/screensht2.png) |
-
----
-
-## Design
-
-Full design spec is in [`design/DESIGN.md`](design/DESIGN.md) with the original HTML prototype at [`design/index.html`](design/index.html).
-
-Quick version:
-- **Colors**: Near-black navy (`#040a14`), electric blue (`#0088ee`), industrial orange (`#ff8800`)
-- **Fonts**: Bangers (headlines), Oswald (titles), Inter (body), JetBrains Mono (code), Permanent Marker (scribbles)
-- **Vibe**: Pegboard walls, duct tape, sticky notes, blueprint grids, screw-head bullets, terminal windows, and things held together with hope
-
----
-
-## What's in the box
-
-```
-kautis-trix-ghost-theme/
-├── default.hbs              # Shell
-├── index.hbs                # Home page
-├── post.hbs                 # Article page
-├── page.hbs                 # About page
-├── tag.hbs                  # Archive
-├── author.hbs               # Author page
-├── error-404.hbs            # 404
-├── partials/
-│   ├── header.hbs           # Nav bar (sticky, taped active states)
-│   ├── hero.hbs             # Blueprint hero
-│   ├── tag-carousel.hbs     # Tag slider from your Ghost tags
-│   ├── manga-panel.hbs      # Latest build log callout
-│   ├── post-card.hbs        # Crooked post cards
-│   ├── newsletter.hbs       # Subscribe form
-│   ├── toc-sidebar.hbs      # Sticky table of contents
-│   ├── author-card.hbs      # Author bio
-│   ├── related-posts.hbs    # Related articles
-│   └── footer.hbs           # Footer
-└── assets/
-    ├── css/theme.css        # All the styles
-    ├── js/theme.js          # Search, TOC, carousel, filter
-    └── fonts/               # 13 woff2 files, zero CDN
-```
-
----
-
-## How to install
-
-1. Download the ZIP from [Releases](https://github.com/1412kauti/trix-theme/releases)
-2. Ghost Admin → Settings → Design → Upload theme
-3. Pick the ZIP
-4. Activate
-
-Or clone and build yourself:
 ```bash
-git clone https://github.com/1412kauti/trix-theme.git
-cd trix-theme
-zip -r ../trix-theme.zip . -x "*.git*" "scripts/*" "*.zip"
+npm install
+npx gulp build   # minify CSS/JS into assets/built
+npx gulp zip     # build + package dist/trix-theme-<version>.zip
+npx gulp dev     # build + watch
 ```
 
----
+assets/built/ is committed so the theme works without a build step. Re-run gulp build after editing assets/css or assets/js.
 
-## Configuring it
+## Configuration
 
-Most stuff pulls from your Ghost settings automatically:
+Content and colors are editable from Ghost Admin -> Settings -> Design -> Theme settings. No template edits are required to rebrand.
 
-| What | Where in Ghost Admin |
-|------|---------------------|
-| Site title | Settings → General |
-| Site description | Settings → General |
-| Logo | Settings → Brand → Publication logo |
-| Navigation | Settings → Navigation |
-| Twitter/X link | Settings → Social Accounts |
-| Facebook link | Settings → Social Accounts |
-| Website link | Staff → Your Profile → Website |
-| Tags | Tags page — they show up in the carousel, header dropdown, footer, hero |
+| Setting group | What it controls |
+|---|---|
+| Homepage | Hero headline / subhead / badge / sketch label, section titles, about strip (initials, sticker, heading, text, annotation), show-hide carousel and about strip |
+| Call to action | Donate URL + label, Subscribe label |
+| Footer | Footer blurb, footer stamp |
+| Newsletter | Newsletter heading + text |
+| Archive | Archive title + subtitle |
+| 404 | Error label, text, button |
+| Colors | Accent + secondary colors (drive the primary and secondary palettes) |
+| Features | Custom cursor on/off, carousel autoplay interval (ms) |
 
----
+Everything else (title, description, logo, navigation, social links, tags, pages) comes from your Ghost settings. The footer builds its link columns from your published pages and tags, so links do not break when pages change.
 
-## The tag carousel
+## Search
 
-On the home page, below "Fresh off the bench", there's a carousel that pulls all your tags from Ghost. Each card shows the tag name, description, and post count. Auto-rotates every 5 seconds, pauses when you hover or touch it. 3 slides on desktop, 1 on mobile.
+The header search button uses Ghost's native search (data-ghost-search), so it works out of the box on Ghost 5+.
 
----
+## Structure
 
-## What's hardcoded (and why)
-
-Some stuff you edit directly in the templates because it's design, not content:
-
-- **Hero headline** → `partials/hero.hbs` (currently *"PROTOTYPING WITH QUESTIONABLE CONFIDENCE"*)
-- **About page cards** → `page.hbs` (the What I Do grid, skill bars, current builds)
-- **Footer stamp** → `partials/footer.hbs` (*"Made in a workshop / Sparks & mistakes / Rewired with coffee and duct tape"*)
-- **Donate button** → `partials/header.hbs` (links to `#` by default — set your own URL)
-
----
-
-## The cursor
-
-Orange Bibata-style arrow. If you hate it, delete the `cursor: url(...)` line in `assets/css/theme.css`.
-
----
-
-## Ghost 6.0 validation
-
-Passes `gscan`. No errors.
-
----
-
-## Browser support
-
-Chrome/Edge 90+, Firefox 90+, Safari 15+, Ghost 6.0+.
-
----
+```
+.
+  default.hbs / index.hbs / post.hbs / page.hbs / tag.hbs / author.hbs / error-404.hbs
+  gulpfile.js
+  package.json
+  assets/
+    css/   theme.css, fonts.css   (source)
+    js/    theme.js              (source)
+    built/ theme.css, fonts.css, theme.js  (minified runtime assets, committed)
+    fonts/ 13 x .woff2
+  partials/  header, hero, footer, tag-carousel, manga-panel, post-card, newsletter,
+             toc-sidebar, author-card, related-posts, about-strip
+  design/ + screenshots/  (docs, excluded from the shipped zip)
+```
 
 ## License
 
-MIT. Go nuts.
-
----
-
-<p align="center">
-  <sub>Made in a workshop · Sparks & mistakes · Rewired with coffee and duct tape</sub>
-</p>
+MIT.

@@ -4,14 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {{ghost_head}}
-    <link rel="stylesheet" href="{{asset "css/theme.css"}}">
+    <link rel="preload" href="{{asset "fonts/FeVQS0BTqb0h60ACL5k.woff2"}}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{asset "fonts/TK3_WkUHHAIjg75cFRf3bXL8LICs1y9ogUE.woff2"}}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{asset "built/fonts.css"}}">
+    <link rel="stylesheet" href="{{asset "built/theme.css"}}">
+    <style>
+      :root{
+        --accent: {{@custom.accent_color}};
+        --accent-2: {{@custom.secondary_color}};
+        --red: var(--accent);
+        --red-light: color-mix(in srgb, var(--accent) 65%, #ffffff);
+        --amber: var(--accent-2);
+        --amber-bright: color-mix(in srgb, var(--accent-2) 72%, #ffffff);
+        --amber-dim: color-mix(in srgb, var(--accent-2) 72%, #000000);
+      }
+      {{#unless @custom.show_cursor}}body,a,button,[role=button]{cursor:auto !important}{{/unless}}
+    </style>
 </head>
 <body class="{{body_class}}">
-
-<div class="search-overlay" id="search-overlay">
-    <button class="close-srch" onclick="closeSearch()" aria-label="Close search">X</button>
-    <input type="text" placeholder="Search the workshop logs..." id="search-input">
-</div>
 
 {{> header}}
 
@@ -19,7 +29,7 @@
 
 {{> footer}}
 
-<script src="{{asset "js/theme.js"}}"></script>
+<script src="{{asset "built/theme.js"}}"></script>
 {{ghost_foot}}
 </body>
 </html>

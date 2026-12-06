@@ -2,7 +2,7 @@
     <div class="footer-grid">
         <div class="col">
             <h5>{{@site.title}}</h5>
-            <p>A workshop notebook for things built, broken, and rebuilt. Robotics, software, CAD, AI, and the occasional 3D-printed disaster.</p>
+            <p>{{@custom.footer_blurb}}</p>
             <div class="social">
                 {{#if @site.twitter_url}}<a href="{{@site.twitter_url}}" aria-label="Twitter" target="_blank" rel="noopener">X</a>{{/if}}
                 {{#if @site.facebook_url}}<a href="{{@site.facebook_url}}" aria-label="Facebook" target="_blank" rel="noopener">F</a>{{/if}}
@@ -12,14 +12,15 @@
         <div class="col">
             <h5>Explore</h5>
             <a href="{{@site.url}}">Home</a>
-            <a href="{{@site.url}}/archive/">Archive</a>
-            <a href="{{@site.url}}/about/">About</a>
-            <a href="{{@site.url}}/tags/">Tags</a>
-            <a href="{{@site.url}}/authors/">Authors</a>
+            {{#get "pages" limit="100" filter="slug:-[privacy,contact]"}}
+                {{#foreach pages}}
+                <a href="{{url}}">{{title}}</a>
+                {{/foreach}}
+            {{/get}}
         </div>
         <div class="col">
             <h5>Categories</h5>
-            {{#get "tags" limit="all"}}
+            {{#get "tags" limit="100"}}
                 {{#foreach tags}}
                 <a href="{{url}}">{{name}}</a>
                 {{/foreach}}
@@ -27,11 +28,13 @@
         </div>
         <div class="col">
             <h5>More</h5>
-            <a href="{{@site.url}}/#/portal/">Membership</a>
-            <a href="{{@site.url}}/#/portal/">Newsletter</a>
-            <a href="{{@site.url}}/privacy/">Privacy Policy</a>
-            <a href="{{@site.url}}/contact/">Contact</a>
+            {{#if @site.members_enabled}}
+            <a href="{{@site.url}}/#/portal/signup">Membership</a>
+            <a href="{{@site.url}}/#/portal/signup">Newsletter</a>
+            {{/if}}
+            {{#get "pages" filter="slug:privacy"}}{{#foreach pages}}<a href="{{url}}">Privacy Policy</a>{{/foreach}}{{/get}}
+            {{#get "pages" filter="slug:contact"}}{{#foreach pages}}<a href="{{url}}">Contact</a>{{/foreach}}{{/get}}
         </div>
     </div>
-    <div class="footer-stamp">Made in a workshop / Sparks & mistakes / Rewired with coffee and duct tape</div>
+    <div class="footer-stamp">{{@custom.footer_stamp}}</div>
 </footer>

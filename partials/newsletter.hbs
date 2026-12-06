@@ -1,9 +1,17 @@
+{{#if @site.members_enabled}}
 <div class="newsletter">
-    <div class="fold-corner"></div>
-    <h3>GET THE BLUEPRINTS</h3>
-    <p>New posts, prints, and builds delivered straight to your inbox. No spam — just real workshop logs.</p>
+    <div class="fold-corner" aria-hidden="true"></div>
+    <h3>{{@custom.newsletter_heading}}</h3>
+    <p>{{@custom.newsletter_text}}</p>
+    {{#unless @member}}
     <form data-members-form="subscribe">
-        <input data-members-email type="email" placeholder="your@email.com" required>
+        <input data-members-email type="email" placeholder="your@email.com" required autocomplete="email" aria-label="Email address">
         <button type="submit">Subscribe</button>
+        <p class="newsletter-msg" data-members-error></p>
+        <p class="newsletter-msg newsletter-ok" data-members-success hidden>Check your inbox to confirm your subscription.</p>
     </form>
+    {{else}}
+    <p class="newsletter-msg newsletter-ok">You are subscribed &mdash; thanks for following the builds.</p>
+    {{/unless}}
 </div>
+{{/if}}
