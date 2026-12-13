@@ -1151,3 +1151,16 @@ footer .col p{font-size:13px;color:var(--fg-dim);line-height:1.5}
 .post-card h3 a:hover,
 .mini-post h3 a:hover,
 .archive-list li .info h4 a:hover{color:var(--red-light)}
+
+/* Ghost-provided link styles: pagination + in-article links */
+.article-body a{color:var(--red-light);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:var(--steel);transition:0.15s}
+.article-body a:hover{color:var(--amber-bright);text-decoration-color:var(--amber);text-decoration-thickness:2px}
+.article-body a.kg-bookmark-container,.article-body .kg-bookmark-container{text-decoration:none}
+.pagination{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:8px 28px 40px;font-family:var(--font-heading);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em}
+.pagination .page-number{font-family:var(--font-mono);font-size:12px;letter-spacing:1px;color:var(--fg-dim)}
+.pagination a{display:inline-flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none;background:var(--surface);border:3px solid var(--surface-3);border-radius:10px 3px 10px 3px;padding:8px 18px;box-shadow:4px 4px 0 var(--shadow);transition:0.2s cubic-bezier(0.16,1,0.3,1)}
+.pagination a:hover{color:var(--fg-bright);border-color:var(--red-light);transform:translateY(-3px);box-shadow:5px 6px 0 var(--shadow)}
+.pagination a span[aria-hidden]{font-size:14px;line-height:1}
+.footnotes{margin:40px 0 20px;padding-top:20px;border-top:1.5px solid var(--surface-3);font-size:13px;color:var(--fg-dim)}
+.footnotes a{color:var(--red-light);text-decoration:none}
+.footnotes a:hover{text-decoration:underline}
