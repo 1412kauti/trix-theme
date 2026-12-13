@@ -232,8 +232,31 @@ function initCarousel() {
 }
 
 /* --- Init --- */
+/* --- Code blocks: VS Code frame + line numbers --- */
+function initCodeBlocks() {
+  var pres = document.querySelectorAll(".article-body pre");
+  pres.forEach(function(pre) {
+    var code = pre.querySelector("code");
+    if (!code) return;
+    var m = (code.className + " " + pre.className).match(/language-([A-Za-z0-9-]+)/);
+    var lang = m ? m[1] : "text";
+    if (m && pre.className.indexOf("language-") === -1) pre.className += " language-" + lang;
+    pre.classList.add("line-numbers");
+    var frame = document.createElement("div");
+    frame.className = "code-frame";
+    var bar = document.createElement("div");
+    bar.className = "code-bar";
+    bar.innerHTML = "<span class=\"code-dots\"><i></i><i></i><i></i></span><span class=\"code-lang\">" + lang + "</span>";
+    pre.parentNode.insertBefore(frame, pre);
+    frame.appendChild(bar);
+    frame.appendChild(pre);
+  });
+  if (window.Prism && window.Prism.highlightAll) window.Prism.highlightAll();
+}
+
 document.addEventListener("DOMContentLoaded", function() {
   if (document.querySelector(".article-body")) initTOC();
+  if (document.querySelector(".article-body pre")) initCodeBlocks();
   initCarousel();
 });
 

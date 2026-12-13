@@ -2,10 +2,11 @@ const { src, dest, watch, series, parallel } = require("gulp");
 const cssnano = require("gulp-cssnano");
 const terser = require("gulp-terser");
 const zip = require("gulp-zip");
+const concat = require("gulp-concat");
 const pkg = require("./package.json");
 
 function styles() {
-  return src("assets/css/theme.css").pipe(cssnano()).pipe(dest("assets/built"));
+  return src(["assets/css/theme.css", "assets/css/prism.css"]).pipe(concat("theme.css")).pipe(cssnano()).pipe(dest("assets/built"));
 }
 
 function fonts() {
@@ -13,7 +14,7 @@ function fonts() {
 }
 
 function scripts() {
-  return src("assets/js/*.js").pipe(terser()).pipe(dest("assets/built"));
+  return src(["assets/js/prism-init.js", "assets/js/prism.js", "assets/js/theme.js"]).pipe(concat("theme.js")).pipe(terser()).pipe(dest("assets/built"));
 }
 
 function watchFiles() {

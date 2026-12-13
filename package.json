@@ -29,6 +29,7 @@
   "devDependencies": {
     "gscan": "^4.0.0",
     "gulp": "^4.0.2",
+    "gulp-concat": "^2.6.1",
     "gulp-cssnano": "^2.1.3",
     "gulp-terser": "^2.1.0",
     "gulp-zip": "^5.1.0"

@@ -89,3 +89,17 @@ $page = (Invoke-WebRequest -UseBasicParsing "http://<host>:2368/").Content
 [regex]::Match($page, '/assets/built/theme\.css[^"]*').Value   # e.g. ?v=H_s62EG-rGCD4UXA
 (Invoke-WebRequest -UseBasicParsing "http://<host>:2368/assets/built/theme.css").Content -match '\.pagination'
 ```
+
+## Tag index route
+
+`tags.hbs` renders a tag index (all tags with post counts). Ghost has no built-in tag index, so add a route in `content/settings/routes.yaml`:
+
+```yaml
+routes:
+  /tags/:
+    template: tags
+  /tag/:
+    template: tags
+```
+
+Restart Ghost after editing `routes.yaml` (it is read at boot), then `/tags/` and `/tag/` list every tag. Tag pages themselves live at `/tag/{slug}/`.

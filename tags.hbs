@@ -1,0 +1,22 @@
+{{!< default}}
+
+<div class="archive-wrap">
+    <div class="section-title-wrap sm">
+        <span class="section-title">Tags</span>
+        <span class="marker-underline thick"></span>
+    </div>
+    <p class="archive-intro">Every topic on the bench.</p>
+
+    <div class="tag-index">
+        {{#get "tags" limit="100" include="count.posts"}}
+            {{#foreach tags}}
+            {{#if count.posts}}
+            <a href="{{url}}" class="tag-index-item">
+                <span class="ti-name">{{name}}</span>
+                <span class="ti-count">{{count.posts}} {{#match count.posts "1"}}post{{else}}posts{{/match}}</span>
+            </a>
+            {{/if}}
+            {{/foreach}}
+        {{/get}}
+    </div>
+</div>
