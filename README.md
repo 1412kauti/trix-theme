@@ -64,6 +64,10 @@ The header search button uses Ghost's native search (data-ghost-search), so it w
   design/ + screenshots/  (docs, excluded from the shipped zip)
 ```
 
+## Releasing
+
+See [RELEASING.md](RELEASING.md) for the full build, release, and deploy workflow.
+
 ## License
 
 MIT.
